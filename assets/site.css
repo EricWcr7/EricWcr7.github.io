@@ -61,10 +61,10 @@
   --measure: 36rem; /* about 70 characters of body text */
   --header-h: 3.5rem;
 
-  /* Chart axis: months since Sep 2022. --span ends with Jun 2027; --asof is Oct 29, 2026
-     and must change together with the "Oct 2026" labels in index.html. */
+  /* Chart axis: months since Sep 2022. --span ends with Jun 2027; --asof is Nov 28, 2026
+     and must change together with the "Nov 2026" labels in index.html. */
   --span: 58;
-  --asof: 49.9;
+  --asof: 50.9;
 }
 
 @media (prefers-color-scheme: dark) {
