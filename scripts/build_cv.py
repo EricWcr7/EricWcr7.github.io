@@ -37,7 +37,7 @@ LEGACY_OUTPUT = ASSETS / "Yi-Fan-Eric-Wang-CV.pdf"
 # Fingerprint of the source CV's research section (see research_fingerprint).
 # When that section changes, the build stops so the new wording can be reviewed
 # before it is published; then update this value.
-EXPECTED_RESEARCH_SHA256 = "bd4e2826d384a1056c2d710c61460ed2bf779a1798c9743eeed0be7779d59c4a"
+EXPECTED_RESEARCH_SHA256 = "3d23f6ee320f4011d186d7f9b93c2393f5e1a3e0ab7e872e906b00d4947b8d04"
 
 PDF_METADATA = (
     r"\hypersetup{pdftitle={Eric Wang — CV}, pdfauthor={Eric Wang},"

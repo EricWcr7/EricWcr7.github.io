@@ -122,7 +122,7 @@
             <span class="tl-year" style="--at: 28"><span>2025</span></span>
             <span class="tl-year" style="--at: 40"><span>2026</span></span>
             <span class="tl-year" style="--at: 52"><span>2027</span></span>
-            <span class="tl-asof"><span>Oct 2026</span></span>
+            <span class="tl-asof"><span>Nov 2026</span></span>
           </div>
         </div>
         <figcaption>
@@ -133,7 +133,7 @@
             <li class="cat-projects">Projects</li>
             <li class="cat-activities">Activities</li>
           </ul>
-          <p>Bars show durations and dots mark the month a project was completed. Bars that reach the October 2026 line are ongoing; the dashed segment is expected.</p>
+          <p>Bars show durations and dots mark the month a project was completed. Bars that reach the November 2026 line are ongoing; the dashed segment is expected.</p>
         </figcaption>
       </figure>
 
@@ -172,11 +172,12 @@
             <p>Toronto, Canada</p>
           </div>
           <div class="entry-body">
+            <p>Supervised by <a href="https://www.cs.toronto.edu/~koudas/">Prof. Nick Koudas</a> (Department of Computer Science)</p>
             <ul class="points">
-              <li>Research project, supervised by <a href="https://www.cs.toronto.edu/~koudas/">Prof. Nick Koudas</a> (Department of Computer Science), testing whether word-association statistics (a term-association graph from CRAFT, Corpus Relatedness Analysis Using Fourier Transforms) can help AI search (dense retrieval) cut results that miss a query’s topic and find passages that answer it without sharing its words; so far built the baselines and search indexes the experiments will use.</li>
-              <li>Evaluated and optimized information retrieval configurations, measuring embedding throughput, index size, CRAFT pipeline time and memory, and fine-tuning (LoRA) feasibility, enabling efficient experimentation on a laptop.</li>
-              <li>Matched the model cards’ search-quality scores (nDCG@10) within ±0.01 on all 4 baseline information retrieval runs (text embeddings, exact search), generating BGE embeddings for 4 corpora and E5 embeddings for 2.</li>
-              <li>Met the model evaluation target of 0.95 recall@100 on all 6 development indexes, building 8 vector-search indexes (HNSW in Faiss and hnswlib) and a search implementation whose result-matching checks returned the same top-100 results as Faiss on every development query.</li>
+              <li>Testing whether word-association statistics from CRAFT (Corpus Relatedness Analysis Using Fourier Transforms) can help AI search cut off-topic results and find relevant passages that share no query words, comparing 4 one-step CRAFT variants (hard filter, scalar reranker, anisotropic warp, spectral diffusion) with an information retrieval baseline merging keyword search (BM25) and dense search by reciprocal rank fusion (RRF), then reranking with a cross-encoder.</li>
+              <li>Established the model evaluation setup: 8 vector-search indexes (HNSW in Faiss and hnswlib), the 6 tested finding 95% of exact search’s top 100, and 1,090 timed, replayable runs compared by paired bootstrap with Bonferroni correction.</li>
+              <li>Engineered a scalar reranking information retrieval pipeline that replaces the baseline’s cross-encoder, with a separate verifier and tests, and ran it with the baseline on a shared cloud GPU for 15 verified official development runs.</li>
+              <li>Raised development search quality (nDCG@10) over the baseline by 0.036 to 0.139 with this information retrieval pipeline on SciFact, NFCorpus, and TREC-COVID (BEIR corpora), while cutting median query time from about 1&nbsp;s to under 0.1&nbsp;s and keeping recall@100 within 0.01 of the baseline.</li>
               <li>One of three undergraduate students on the project, which is in progress.</li>
             </ul>
           </div>
@@ -196,7 +197,7 @@
           </div>
           <div class="entry-body">
             <ul class="points">
-              <li>Developed LLM applications (Text-to-SQL, Chat BI) that enabled users to question 3 customer databases in natural language, with data engineering (writing and optimizing SQL); answers took about 1–13 minutes for questions that could not practically be answered by hand.</li>
+              <li>Developed LLM applications (Text-to-SQL, Chat BI) for natural-language queries of 3 customer databases, with data engineering (writing and optimizing SQL); answers took about 1–13 minutes, where manual answers were impractical.</li>
               <li>Designed about 400 SQL test queries for the model evaluation (execution accuracy) of the first 2 proofs of concept (POCs), running 9 rounds of business-rule tuning and prompt engineering (DeepSeek V3) across all 3; those 2 POCs each improved from about 50% to about 70% execution accuracy.</li>
               <li>Turned customer business rules into 30+ Markdown documents (about 6,000+ rows after chunking, across 3 POCs) for the LLM’s context engineering, with stakeholder management across 5 customer consultations and follow-up, and personally demonstrating to customers the 2 POCs that were delivered.</li>
               <li>Held majority responsibility in a <span class="nowrap">3-person</span> team for designing the SQL evaluation queries and customer business rules.</li>
@@ -256,7 +257,7 @@
             <ul class="points">
               <li>Data science project identifying which GDP, energy, forest, and urbanization indicators best predict per-capita CO<sub>2</sub> emissions in 196 countries (1990–2023); XGBoost gain-based importance ranked log GDP, renewable-energy share, and urbanization as the three highest-importance features.</li>
               <li>Built a <span class="nowrap">7,378-row</span> country-year panel in a pandas data pipeline, with data engineering (6 World Bank API indicators combined by ISO3 joins), data cleansing (region filtering), and feature engineering (log transforms, year centring), keeping 5,499 complete country-year cases.</li>
-              <li>Reached a test R² of 0.722, with error metrics (RMSE 0.543, MAE 0.359), from an XGBoost machine learning model under leakage-resistant model evaluation (70/15/15 country split, country-grouped <span class="nowrap">5-fold</span> tuning), comparing it with regression models (OLS, GAM) and a pruned decision tree (R² 0.706).</li>
+              <li>Reached a test R² of 0.722, with error metrics (RMSE 0.543, MAE 0.359), from predictive modelling with an XGBoost machine learning model under leakage-resistant model evaluation (70/15/15 country split, country-grouped <span class="nowrap">5-fold</span> tuning), comparing it with regression models (OLS, GAM) and a pruned decision tree (R² 0.706).</li>
               <li>Published the results’ data visualization as a reproducible Quarto/GitHub Pages site with 3 Plotly figures, including map animations, distributions by decade, and GDP-emissions views.</li>
             </ul>
           </div>
@@ -370,7 +371,7 @@
       <section class="section" id="skills" aria-labelledby="skills-title">
         <h2 class="section-title" id="skills-title">Skills</h2>
         <dl class="pairs">
-          <div><dt>Core skills</dt><dd>Data Science, Data Analysis, Data Cleansing, Data Pipelines, Data Engineering, Statistical Modelling, Machine Learning, Model Evaluation, Natural Language Processing (NLP), LLM Applications, Information Retrieval, Data Visualization, Software Engineering</dd></div>
+          <div><dt>Core skills</dt><dd>Data Science, Data Analysis, Data Cleansing, Data Pipelines, Data Engineering, Statistical Modelling, Machine Learning, Model Evaluation, Natural Language Processing (NLP), LLM Applications, Information Retrieval, Data Visualization, Software Engineering, Retrieval-Augmented Generation (RAG), Predictive Modelling</dd></div>
           <div><dt>Software and programming</dt><dd>Python, SQL, R, C, Java, Git, Quarto, MS Office Suite</dd></div>
           <div><dt>Data science</dt><dd>pandas, NumPy, SciPy, scikit-learn, XGBoost, TensorFlow, statsmodels, pygam, PyTorch, Hugging Face Transformers, Sentence Transformers, Model2Vec, Faiss, hnswlib, NLTK, LangChain</dd></div>
           <div><dt>Visualization</dt><dd>Plotly, Folium, plotnine, Tableau, Matplotlib</dd></div>
@@ -405,7 +406,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>© 2026 Eric Wang. Updated October 2026.</p>
+      <p>© 2026 Eric Wang. Updated November 2026.</p>
       <p><a href="#top">Back to top</a></p>
     </div>
   </footer>
