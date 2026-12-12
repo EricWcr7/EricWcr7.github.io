@@ -20,7 +20,7 @@ Every claim on the page comes from my verified career records and follows the wo
 
 The chart measures time in months since September 2022: a month's position is `(year - 2022) * 12 + (month - 9)`, so May 2025 is 32. In `index.html`, bars set `--start` and `--end` (the month after the last month), dots set `--at` (the middle of the month, such as 27.5 for December 2024), and bars for ongoing work use the `is-ongoing` class.
 
-`--asof` in `assets/site.css` is the date the page was last checked (50.9 is November 28, 2026). When it changes, update the "Nov 2026" label, the chart caption, and the footer's "Updated" date in `index.html` to match. `--span` (58) ends the axis after June 2027.
+`--asof` in `assets/site.css` is the date the page was last checked (51.35 is December 11, 2026). When it changes, update the "Dec 2026" label, the chart caption, and the footer's "Updated" date in `index.html` to match. `--span` (58) ends the axis after June 2027.
 
 ## Rebuilding the CV
 
@@ -31,10 +31,10 @@ python3 -m unittest discover -s scripts
 ```
 
 ```bash
-python3 scripts/build_cv.py path/to/CV.tex
+python3 scripts/build_cv.py path/to/CV.docx --builder path/to/resume_docx.py
 ```
 
-The build needs `latexmk` and stops if the CV's structure has moved. If it reports that the research section changed, check that the new research wording is fine to publish, then set `EXPECTED_RESEARCH_SHA256` in `scripts/build_cv.py` to the fingerprint the build printed.
+The CV is a Word document, and `resume_docx.py` is the script that builds it. The build needs python-docx, PyMuPDF, and Microsoft Word for Mac, which exports the PDF. It stops if the CV's structure has moved or the PDF is not two pages. If it reports that the research section changed, check that the new research wording is fine to publish, then set `EXPECTED_RESEARCH_SHA256` in `scripts/build_cv.py` to the fingerprint the build printed.
 
 ## Regenerating the share image
 
