@@ -2,7 +2,15 @@
 
 Personal website of Eric Wang, published with GitHub Pages at https://ericwcr7.github.io/.
 
-The site is a single static page with no build step and no JavaScript: `index.html`, `assets/site.css`, and a few assets. `.nojekyll` tells GitHub Pages to serve the files as they are.
+The site is a single static page with no build step: `index.html`, `assets/site.css`, and a few assets. `.nojekyll` tells GitHub Pages to serve the files as they are.
+
+## Layout
+
+On wide screens the page splits in two: the identity column (portrait, name, statement, status line, section list, and links) stays fixed on the left while the work scrolls on the right, starting with the timeline chart. Narrower or shorter windows get one column in the same order. The left column has three heights: full, compact with a smaller portrait, and without the portrait; the media queries at the end of `assets/site.css` set where each starts. If the left column's text grows, check that it still fits a 1152 × 600 window.
+
+Each piece of work opens with a short summary. The full CV bullets sit under its Details toggle, word for word. The four featured entries (research, the AISHU co-op, My Second Brain, and the CO₂ analysis) also have a figure.
+
+One small inline script at the end of `index.html` marks the section being read in the section list and opens every Details toggle for printing. The page works without it.
 
 ## Preview locally
 
@@ -14,13 +22,21 @@ Then open http://localhost:8765/.
 
 ## Content
 
-Every claim on the page comes from my verified career records and follows the wording and style of my current CV and résumés, except that the page keeps languages, interests, and team details. Like the CV, the page lists relevant courses by plain name, with no grades. Update the page by hand when a record changes.
+Every claim on the page comes from my verified career records and follows the wording and style of my current CV and résumés, except that the page keeps languages, interests, activities, and team details. Like the CV, the page lists relevant courses by plain name, with no grades. Update the page by hand when a record changes.
+
+The summaries and figure labels are new wording that restates the CV bullets without adding claims, and I approve each one before it is published. The research results are credited to the scalar reranking pipeline, never to CRAFT.
+
+The statement also appears in the page's description and share text, so change them together. The status line names a date: update it when my plans change.
+
+## Figures
+
+The three flow figures are HTML and CSS in `index.html`; a stage with the `mine` class marks the part I did. The CO₂ map in `assets/figures/` is a capture of the 2023 frame of the interactive map on my project site (https://ericwcr7.github.io/JSC370-2026S-Final-Project/viz.html), at 1× and 2×, with the map's own colour scale drawn in HTML beneath it.
 
 ## Updating the timeline chart
 
 The chart measures time in months since September 2022: a month's position is `(year - 2022) * 12 + (month - 9)`, so May 2025 is 32. In `index.html`, bars set `--start` and `--end` (the month after the last month), dots set `--at` (the middle of the month, such as 27.5 for December 2024), and bars for ongoing work use the `is-ongoing` class.
 
-`--asof` in `assets/site.css` is the date the page was last checked (51.35 is December 11, 2026). When it changes, update the "Dec 2026" label, the chart caption, and the footer's "Updated" date in `index.html` to match. `--span` (58) ends the axis after June 2027.
+`--asof` in `assets/site.css` is the date the page was last checked (51.35 is December 11, 2026). When it changes, update the "Dec 2026" label, the chart caption, the footer's "Updated" date, and if needed the status line in `index.html` to match, then regenerate the share image. `--span` (58) ends the axis after June 2027.
 
 ## Rebuilding the CV
 
